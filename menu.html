@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title>Uncle Bro's Coffee | Menu </title>
+
+    <link rel="stylesheet" href="style.css">
+    
+<style>
+       
+    
+
+
+.menu-page {
+    background-color: whitesmoke;
+    color: #3b281c;
+}
+
+
+
+.menu-page header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.menu-page nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+
+
+.menu-page .hero {
+    display: block;
+    width: 100%;
+    min-height: auto;
+    text-align: center;
+    padding: 55px 20px 25px;
+}
+
+.menu-page .hero h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin-bottom: 10px;
+    color: #3b281c;
+}
+
+.menu-page .hero p {
+    color: #555;
+    font-family: Arial, sans-serif;
+}
+
+
+
+.menu-page .search-box {
+    display: block;
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 14px;
+    border: 1px solid #c7b8a8;
+    border-radius: 25px;
+    font-size: 16px;
+}
+
+
+
+.menu-page .filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px;
+}
+
+.menu-page .filters button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    background: #e0d3c5;
+    color: #3b281c;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.menu-page .filters button.active,
+.menu-page .filters button:hover {
+    background: #3b281c;
+    color: white;
+}
+
+
+
+.menu-page .section-title {
+    text-align: center;
+    margin: 40px 15px 20px;
+    font-family: Georgia, serif;
+}
+
+
+
+.menu-page .menu {
+    width: 90%;
+    max-width: 1100px;
+    margin: 25px auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+
+
+.menu-page .coffee {
+    background: whitesmoke;
+    border-radius: 15px;
+    overflow: hidden;
+    text-align: center;
+    padding: 0 0 20px;
+    transition: 0.3s;
+}
+
+.menu-page .coffee:hover {
+    transform: translateY(-5px);
+}
+
+
+
+.menu-page .coffee > button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-page .coffee img {
+    width: 100%;
+            height: 350px;
+            object-fit: cover;
+             border-radius: 25px;
+
+}
+
+
+.menu-page .coffee h3 {
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin: 15px 5px 8px;
+    text-align: center;
+}
+
+
+
+.menu-page .price {
+    font-weight: bold;
+    font-size: 20px;
+    color: #8b572e;
+    text-align: center;
+}
+
+
+
+.menu-page .empty-message {
+    display: none;
+    text-align: center;
+    padding: 30px;
+}
+
+
+.menu-page .cart-link {
+    display: block;
+    width: 200px;
+    margin: 40px auto;
+    padding: 15px;
+    background: #21150f;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+
+
+@media screen and (max-width: 800px) {
+
+    .menu-page .menu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .menu-page .coffee img {
+        height: 250px;
+    }
+}
+
+
+
+@media screen and (max-width: 600px) {
+
+    .menu-page header {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .menu-page nav {
+        justify-content: center;
+        gap: 12px 18px;
+    }
+
+    .menu-page .hero {
+        padding: 35px 15px 20px;
+    }
+
+    .menu-page .hero h1 {
+        font-size: 30px;
+    }
+
+    .menu-page .menu {
+        width: 90%;
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .menu-page .coffee img {
+        height: 280px;
+    }
+
+    .menu-page .filters {
+        gap: 8px;
+    }
+
+    .menu-page .filters button {
+        padding: 9px 17px;
+        font-size: 13px;
+    }
+}
+
+    </style>
+</head>
+
+<body class="menu-page">
+
+  <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="Uncle Bro's Coffee logo">
+
+            <div class="brand-text">
+                <h1>Uncle Bro's</h1>
+                <p>GOOD COFFEE • BETTER DAYS</p>
+            </div>
+        </div>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a> 
+            <a href="menu.html" class="active">Menu</a>
+            <a href="about.html">About Us</a>
+             <a href="cart.html">Cart</a>
+              <a href="Login.html">Login</a>
+
+        </nav>
+    </header>
+
+<section class="hero">
+    <h1>Our Menu</h1>
+    <p><b>Find your favorites.</b></p>
+
+    <input
+        type="text"
+        id="searchInput"
+        class="search-box"
+        placeholder="🔍 Search coffee or merchandise..."
+        oninput="filterProducts()"
+    >
+</section>
+
+<div class="filters">
+    <button class="active" onclick="filterCategory('all', this)">All</button>
+    <button onclick="filterCategory('coffee', this)">Coffee</button>
+    <button onclick="filterCategory('merch', this)">Merchandise</button>
+</div>
+
+<h2 class="section-title">Coffee and Merchandise</h2>
+
+<div class="menu" id="productMenu">
+
+    <div class="coffee" data-name="espresso" data-category="coffee">
+       <button type="button" onclick="addToCart('Espresso', 80)">
+            <img src="Espresso.png" alt="Espresso"></button>
+        <h3>Espresso</h3>
+        <p class="price">₱80</p>
+    </div>
+
+    <div class="coffee" data-name="americano" data-category="coffee">
+         <button type="button" onclick="addToCart('Americano', 90)">
+            <img src="Americano.png" alt="Americano"></button>
+        <h3>Americano</h3>
+        <p class="price">₱90</p>
+    </div>
+
+    <div class="coffee" data-name="latte" data-category="coffee">
+         <button type="button" onclick="addToCart('Latte', 110)">
+            <img src="Caffe Latte.png" alt="Latte"></button>
+        <h3>Latte</h3>
+        <p class="price">₱110</p>
+    </div>
+
+    <div class="coffee" data-name="cappuccino" data-category="coffee">
+         <button type="button" onclick="addToCart('Cappuccino', 110)">
+            <img src="Cappuccino.png" alt="Cappuccino"></button>
+        <h3>Cappuccino</h3>
+        <p class="price">₱110</p>
+    </div>
+
+    <div class="coffee" data-name="mocha" data-category="coffee">
+         <button type="button" onclick="addToCart('Mocha', 120)">
+            <img src="Mocha.png" alt="Mocha"></button>
+        <h3>Mocha</h3>
+        <p class="price">₱120</p>
+    </div>
+
+    <div class="coffee" data-name="cold brew" data-category="coffee">
+         <button type="button" onclick="addToCart('Cold Brew', 120)">
+            <img src="Cold Brew.png" alt="Cold Brew"></button>
+        <h3>Cold Brew</h3>
+        <p class="price">₱120</p>
+    </div>
+
+    
+    <div class="coffee" data-name="coffee set" data-category="merch">
+       <button type="button" onclick="addToCart('Merch Set', 500)">
+            <img src="set.png" alt="Merch Set"></button>
+        <h3>Merch Set</h3>
+        <p class="price">₱500</p>
+    </div>
+
+    <div class="coffee" data-name="t shirt" data-category="merch">
+        <button type="button" onclick="addToCart('T-Shirt', 300)">
+            <img src="tshirt.png" alt="T-Shirt"></button>
+        <h3>Uncle Bro's T-Shirt</h3>
+        <p class="price">₱300</p>
+    </div>
+
+    <div class="coffee" data-name="cap" data-category="merch">
+         <button type="button" onclick="addToCart('Cap', 200)">
+            <img src="cap.png" alt="Uncle Bro's Cap"></button>
+        <h3>Uncle Bro's Cap</h3>
+        <p class="price">₱200</p>
+    </div>
+
+</div>
+
+<p id="emptyMessage" class="empty-message">
+    No products found. Try another search.
+</p>
+
+<br>
+<br>
+<br>
+<br>
+<br>    
+
+
+
+
+
+<script>
+    let selectedCategory = "all";
+
+    function filterProducts() {
+        const search = document.getElementById("searchInput")
+            .value.toLowerCase();
+
+        const products = document.querySelectorAll(".coffee");
+        let visibleCount = 0;
+
+        products.forEach(product => {
+            const name = product.dataset.name;
+            const category = product.dataset.category;
+
+            const matchesSearch = name.includes(search);
+            const matchesCategory =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+            if (matchesSearch && matchesCategory) {
+                product.style.display = "block";
+                visibleCount++;
+            } else {
+                product.style.display = "none";
+            }
+        });
+
+        document.getElementById("emptyMessage").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    function filterCategory(category, button) {
+        selectedCategory = category;
+
+        document.querySelectorAll(".filters button")
+            .forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        filterProducts();
+    }
+
+    function addToCart(name, price) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        let existingProduct = cart.find(item => item.name === name);
+
+        if (existingProduct) {
+            existingProduct.quantity++;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(name + " successfully added to your cart!");
+    }
+</script>
+
+</body>
+</html>

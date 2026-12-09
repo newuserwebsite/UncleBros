@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   <title> Uncle Bro's Coffee | Manage Account </title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: whitesmoke;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .account-container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h2 {
+            color: #5b3925;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #5b3925;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #805638;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="account-container">
+    <h2>Manage Account</h2>
+
+    <form id="accountForm">
+        <label>Full Name</label>
+        <input type="text" id="name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="email" required>
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <p id="message"></p>
+
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+    const loggedIn = sessionStorage.getItem("uncleBrosLoggedIn");
+    const userData = sessionStorage.getItem("uncleBrosCurrentUser");
+
+    if (loggedIn !== "true" || !userData) {
+        window.location.href = "login.html";
+    } else {
+        const user = JSON.parse(userData);
+
+        document.getElementById("name").value = user.name;
+        document.getElementById("email").value = user.email;
+    }
+
+    document.getElementById("accountForm").addEventListener("submit",
+        function(event) {
+            event.preventDefault();
+
+            const newName = document.getElementById("name").value.trim();
+            const newEmail = document.getElementById("email").value.trim();
+
+            const currentUser = JSON.parse(
+                sessionStorage.getItem("uncleBrosCurrentUser")
+            );
+
+            const users = JSON.parse(
+                localStorage.getItem("uncleBrosUsers") || "[]"
+            );
+
+            const emailExists = users.some(user =>
+                user.email.toLowerCase() === newEmail.toLowerCase() &&
+                user.email.toLowerCase() !== currentUser.email.toLowerCase()
+            );
+
+            if (emailExists) {
+                document.getElementById("message").textContent =
+                    "Email is already registered.";
+                return;
+            }
+
+            const updatedUser = {
+                ...currentUser,
+                name: newName,
+                email: newEmail
+            };
+
+            const userIndex = users.findIndex(user =>
+                user.email.toLowerCase() === currentUser.email.toLowerCase()
+            );
+
+            if (userIndex === -1) {
+                document.getElementById("message").textContent =
+                    "Account could not be found.";
+                return;
+            }
+
+            users[userIndex] = {
+                ...users[userIndex],
+                name: newName,
+                email: newEmail
+            };
+
+            localStorage.setItem("uncleBrosUsers", JSON.stringify(users));
+            sessionStorage.setItem(
+                "uncleBrosCurrentUser",
+                JSON.stringify(updatedUser)
+            );
+
+            document.getElementById("message").textContent =
+                "Account updated successfully!";
+        }
+    );
+
+    function logout() {
+        sessionStorage.removeItem("uncleBrosLoggedIn");
+        sessionStorage.removeItem("uncleBrosCurrentUser");
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

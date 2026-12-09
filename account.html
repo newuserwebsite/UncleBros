@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title> Uncle Bro's Coffee | Create Account </title>
+
+    <link rel="stylesheet" href="style.css">
+ 
+  <style>
+    :root {
+      --coffee: #3b281c;
+      --coffee2: #6f4b32;
+      --cream: #f5f1ec;
+      --muted: #766b63;
+      --line: #e8dfd7;
+      --white: #fff
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px;
+      display: grid;
+      place-items: center;
+      background-color: whitesmoke;
+      font-family: Arial, sans-serif;
+      color: var(--coffee)
+    }
+
+    .page {
+      width: min(100%, 980px);
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px #3b281c20
+    }
+
+    .visual {
+      padding: 48px 38px;
+      background: linear-gradient(150deg, #2c1d14, #68462f);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden
+    }
+
+    .visual:after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border: 1px solid #ffffff22;
+      border-radius: 50%;
+      right: -160px;
+      bottom: -150px;
+      box-shadow: 0 0 0 35px #ffffff0a, 0 0 0 70px #ffffff08
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      position: relative;
+      z-index: 1
+    }
+
+    .logo {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #ffffff70
+    }
+
+    .brand-name {
+      font-weight: 700;
+      letter-spacing: .5px;
+      font-size: 17px
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #e3d2c4;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 5px
+    }
+
+    .visual-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 360px;
+      margin: 50px 0
+    }
+
+    .visual-copy .tag {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #d7b99e;
+      font-weight: bold
+    }
+
+    .visual-copy h2 {
+      font-size: clamp(32px, 4vw, 48px);
+      line-height: 1.08;
+      margin: 15px 0
+    }
+
+    .visual-copy p {
+      color: #e4d7cd;
+      line-height: 1.7;
+      font-size: 14px
+    }
+
+    .visual-foot {
+      font-size: 12px;
+      color: #d7c5b7;
+      position: relative;
+      z-index: 1
+    }
+
+    .content {
+      padding: 56px clamp(26px, 6vw, 72px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #98765e;
+      margin: 0 0 10px
+    }
+
+    h1 {
+      font-size: 34px;
+      margin: 0 0 9px;
+      letter-spacing: -.8px
+    }
+
+    .intro {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 28px
+    }
+
+    .field {
+      margin: 17px 0;
+      text-align: left
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #d9cec4;
+      border-radius: 10px;
+      background: #fff;
+      font: inherit;
+      font-size: 14px;
+      color: var(--coffee);
+      outline: none;
+      transition: .2s
+    }
+
+    input:focus {
+      border-color: #8a6347;
+      box-shadow: 0 0 0 3px #8a63471c
+    }
+
+    input::placeholder {
+      color: #aaa098
+    }
+
+    .password-wrap {
+      position: relative
+    }
+
+    .password-wrap input {
+      padding-right: 68px
+    }
+
+    .toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: none;
+      color: var(--coffee2);
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 6px
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 15px;
+      margin-top: 12px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--coffee);
+      color: white;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: .7px;
+      cursor: pointer;
+      transition: .2s
+    }
+
+    .main-btn:hover {
+      background: #5a3a27;
+      transform: translateY(-1px)
+    }
+
+    .main-btn:focus-visible,
+    .toggle:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #b58b6b;
+      outline-offset: 3px
+    }
+
+    .message {
+      min-height: 20px;
+      margin: 13px 0 0;
+      font-size: 13px;
+      line-height: 1.5
+    }
+
+    .error {
+      color: #a33b32
+    }
+
+    .success {
+      color: #287348
+    }
+
+    .switch {
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+      margin: 23px 0 0
+    }
+
+    .switch a,
+    .back {
+      color: var(--coffee2);
+      font-weight: bold;
+      text-decoration: none
+    }
+
+    .switch a:hover,
+    .back:hover {
+      text-decoration: underline
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13px
+    }
+
+    .note {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #8b8179;
+      text-align: center;
+      margin: 22px 0 0
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #82776f;
+      margin: 7px 0 0
+    }
+
+    @media(max-width:720px) {
+      body {
+        padding: 14px
+      }
+
+      .page {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+        min-height: auto
+      }
+
+      .visual {
+        padding: 25px 26px
+      }
+
+      .visual-copy {
+        margin: 25px 0 10px
+      }
+
+      .visual-copy h2 {
+        font-size: 30px
+      }
+
+      .visual-foot {
+        display: none
+      }
+
+      .content {
+        padding: 34px 26px 38px
+      }
+    }
+
+    @media(max-width:380px) {
+      body {
+        padding: 8px
+      }
+
+      .content {
+        padding: 28px 19px
+      }
+
+      .visual {
+        padding: 22px 19px
+      }
+
+      h1 {
+        font-size: 29px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <aside class="visual">
+      <div class="brand">
+        <img src="logo.jpg" alt="Uncle Bro's Coffee logo" class="logo">
+        <div>
+          <div class="brand-name">Uncle Bro's Coffee</div>
+          <div class="brand-sub">Coffee • Comfort • Community</div>
+        </div>
+      </div>
+      <div class="visual-copy">
+        <p class="tag">Join our coffee community</p>
+        <h2>Your coffee journey.<br>Starts here.</h2>
+        <p>Create an account to make ordering your favorite coffee easier.</p>
+      </div>
+      <div class="visual-foot">Made for coffee lovers. Served with care.</div>
+    </aside>
+    <section class="content">
+      <p class="eyebrow">Join our coffee community</p>
+      <h1>Create Account</h1>
+      <p class="intro">Fill in your details below to create your Uncle Bro's Coffee account.</p>
+      <form id="registerForm" novalidate>
+
+        <div class="field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Enter your full name" autocomplete="name" maxlength="70"
+            required>
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email" maxlength="120" required>
+        </div>
+        <div class="field">
+          <label for="password">Create Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" placeholder="At least 8 characters" autocomplete="new-password"
+              minlength="8" required>
+            <button class="toggle" type="button" data-target="password">Show</button>
+          </div>
+          <p class="hint">Use at least 8 characters.</p>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Confirm Password</label>
+          <div class="password-wrap">
+            <input type="password" id="confirmPassword" placeholder="Enter your password again"
+              autocomplete="new-password" minlength="8" required>
+            <button class="toggle" type="button" data-target="confirmPassword">Show</button>
+          </div>
+        </div>
+        <button class="main-btn" type="submit">CREATE ACCOUNT</button>
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+      </form>
+      <p class="switch">Already have an account? <a href="login.html">Login</a></p>
+      <a class="back" href="index.html">← Back to Home</a>
+      <p class="note">Demo website only, do not use a real or reused
+        password.</p>
+    </section>
+  </main>
+  <script>
+    const KEY = "uncleBrosUsers";
+    function getUsers() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY)) || [];
+        return Array.isArray(saved) ? saved : [];
+      } catch (error) {return [];}
+    }
+    document.querySelectorAll(".toggle").forEach(button => {
+      button.addEventListener("click", () => {
+        const field = document.getElementById(button.dataset.target);
+        field.type = field.type === "password" ? "text" : "password";
+        button.textContent = field.type === "password" ? "Show" : "Hide";
+      });
+    });
+    document.getElementById("registerForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+      const confirm = document.getElementById("confirmPassword").value;
+      const message = document.getElementById("message");
+      message.className = "message";
+      message.textContent = "";
+      const showError = text => {
+        message.textContent = text;
+        message.classList.add("error");
+      };
+      if (name.length < 2) {showError("Please enter your full name."); return;}
+      if (password.length < 8) {showError("Your password must contain at least 8 characters."); return;}
+      if (password !== confirm) {showError("The passwords do not match."); return;}
+      const users = getUsers();
+      if (users.some(user => String(user.email || "").toLowerCase() === email)) {
+        showError("This email is already registered. Please login instead.");
+        return;
+      }
+      users.push({name, email, password});
+      try {
+        localStorage.setItem(KEY, JSON.stringify(users));
+      } catch (error) {
+        showError("Your account could not be saved in this browser. Please try again.");
+        return;
+      }
+      message.textContent = "Account created successfully! You can now login.";
+      message.classList.add("success");
+      document.getElementById("registerForm").reset();
+    });
+  </script>
+</body>
+
+</html>

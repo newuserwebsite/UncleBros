@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Uncle Bro's Coffee | Interface </title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+    
+ <style>
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: whitesmoke;
+            color: #3b281c;
+            line-height: 1.6;
+        }
+
+       
+        header {
+            background-color: #1f1712;
+            color: #ffffff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .brand-text h1 {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            color: #f5e6d3;
+        }
+
+        .brand-text p {
+            color: #c49a75;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #d9b38c;
+        }
+
+        nav a:hover {
+            transform: translateY(-2px);
+        }
+
+
+      
+        footer {
+            background-color: #1f1712;
+            color: #d9c8b8;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        .hero {
+    background: url("background11.jpg");
+
+    background-size: cover;
+    background-position: center;
+    min-height: 600px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: left;
+    text-align: left;
+
+    padding: 30px 20px;
+}
+
+.hero-text {
+    max-width: 550px;
+    text-align: left;
+    color:black;
+    
+}
+
+.hero-text h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+     color:black;
+      font-family: Georgia, serif;
+     
+}
+
+.hero-text p {
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+     color: #082e00;
+     font-weight: bold;
+     font-family: Georgia, serif;
+}
+
+
+.content {
+     background: url("background22.jpg");
+
+    background-size: cover;
+    background-position: center;
+    min-height: 620px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: left;
+    text-align: left;
+    padding: 30px 20px;
+    
+}
+
+
+.user-account {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-account a {
+    color: #5b3925;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.user-account a:hover {
+    color: #a87950;
+}
+
+
+      
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            main {
+                padding: 40px 15px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+   
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="Uncle Bro's Coffee logo">
+
+            <div class="brand-text">
+                <h1>Uncle Bro's</h1>
+                <p>GOOD COFFEE • BETTER DAYS</p>
+            </div>
+        </div>
+
+        <div class="user-account">
+    <span id="welcomeUser">Welcome, Guest!</span>
+    <a href="account1.html" id="accountLink">My Account</a>
+</div>
+
+
+        <nav aria-label="Main navigation">
+            <a href="index.html" class="active">Home</a> 
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About Us</a>
+             <a href="cart.html">Cart</a>
+              <a href="login.html">Login</a>
+
+        </nav>
+
+        
+    
+
+    </header>
+
+ 
+    <main>
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Freshly Brewed, Made With Care </h1>
+
+            <p>
+               At Uncle Bro’s, we craft every cup with quality beans, passion, and a love for great coffee.
+            </p>
+
+
+        </div>
+    </section>
+    
+</main>
+
+<section class="content">
+        <center><img src="logo.jpg"
+     class="background-logo"
+     alt="Uncle Bro's Coffee Logo"
+     width="180"
+     height="180"
+     style="border-radius: 50px;"></center>
+            </section>
+
+
+
+   
+    <footer>
+        <p>&copy; 2026 Uncle Bro's Coffee. All rights reserved.</p>
+    </footer>
+
+
+    <script>
+    const loggedIn = sessionStorage.getItem("uncleBrosLoggedIn");
+    const userData = sessionStorage.getItem("uncleBrosCurrentUser");
+
+    if (loggedIn === "true" && userData) {
+        const user = JSON.parse(userData);
+
+        document.getElementById("welcomeUser").textContent =
+            "Welcome, " + user.name + "!";
+
+        document.getElementById("accountLink").textContent =
+            "My Account";
+    }
+</script>
+
+
+
+</body>
+</html>
+
+
+
