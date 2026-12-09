@@ -57,6 +57,24 @@
         button:hover {
             background: #805638;
         }
+
+        .back {
+            transition: color 0.3s, transform 0.3s;
+      display: block;
+      color: #805638;
+      text-decoration: none;
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13px
+      
+    }
+
+     .back:hover{
+      color: #5b3925;
+       transform: translateY(-2px);
+       
+    }
+        
     </style>
 </head>
 
@@ -78,6 +96,7 @@
     <p id="message"></p>
 
     <button onclick="logout()">Logout</button>
+    <b><a class="back" href="index.html">← Back to Home</a></b>
 </div>
 
 <script>
